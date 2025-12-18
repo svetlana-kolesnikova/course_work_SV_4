@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Попытки рассылок</h2>
+
+{% if object_list %}
+<table class="table table-bordered table-striped">
+    <tr>
+        <th>Дата</th>
+        <th>Статус</th>
+        <th>Ответ</th>
+    </tr>
+    {% for obj in object_list %}
+    <tr>
+        <td>{{ obj.attempt_time }}</td>
+        <td>{{ obj.status }}</td>
+        <td>{{ obj.server_response }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<p>Нет попыток рассылок.</p>
+{% endif %}
+
+{% endblock %}
