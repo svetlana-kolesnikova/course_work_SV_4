@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-5" style="max-width: 600px;">
+    <h2 class="mb-4 text-center">Профиль пользователя</h2>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <p class="mb-3">
+                <strong>Email:</strong><br>
+                {{ user.email }}
+            </p>
+
+            {% if user.phone %}
+                <p class="mb-3">
+                    <strong>Телефон:</strong><br>
+                    {{ user.phone }}
+                </p>
+            {% endif %}
+
+            {% if user.city %}
+                <p class="mb-3">
+                    <strong>Город:</strong><br>
+                    {{ user.city }}
+                </p>
+            {% endif %}
+
+            <div class="d-flex justify-content-end">
+                <a href="{% url 'users:profile_edit' %}"
+                   class="btn btn-warning">
+                    Редактировать профиль
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Сообщения</h2>
+<a href="{% url 'mailings:messages_create' %}" class="btn btn-success mb-2">Добавить</a>
+
+{% if object_list %}
+<ul class="list-group">
+    {% for obj in object_list %}
+    <li class="list-group-item d-flex justify-content-between">
+        {{ obj.subject }}
+        <span>
+            <a href="{% url 'mailings:messages_update' obj.pk %}" class="btn btn-sm btn-warning">✎</a>
+            <a href="{% url 'mailings:messages_delete' obj.pk %}" class="btn btn-sm btn-danger">✖</a>
+        </span>
+    </li>
+    {% endfor %}
+</ul>
+{% else %}
+<p>Нет сообщений.</p>
+{% endif %}
+
+{% endblock %}
