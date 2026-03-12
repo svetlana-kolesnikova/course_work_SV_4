@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>Получатели</h2>
+        <a href="{% url 'mailings:recipients_create' %}" class="btn btn-success">
+            ➕ Добавить
+        </a>
+    </div>
+
+    {% if object_list %}
+        <div class="table-responsive">
+            <table class="table table-striped table-bordered align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>Email</th>
+                        <th>ФИО</th>
+                        <th class="text-center" style="width: 120px;">Действия</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for obj in object_list %}
+                        <tr>
+                            <td>{{ obj.email }}</td>
+                            <td>{{ obj.full_name }}</td>
+                            <td class="text-center">
+                                <a href="{% url 'mailings:recipients_update' obj.pk %}"
+                                   class="btn btn-sm btn-outline-warning me-1"
+                                   title="Редактировать">
+                                    ✎
+                                </a>
+                                <a href="{% url 'mailings:recipients_delete' obj.pk %}"
+                                   class="btn btn-sm btn-outline-danger"
+                                   title="Удалить">
+                                    ✖
+                                </a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="alert alert-info">
+            Получатели пока не добавлены.
+        </div>
+    {% endif %}
+
+</div>
+{% endblock %}
+

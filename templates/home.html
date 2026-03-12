@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+
+{% block title %}Главная{% endblock %}
+
+{% block content %}
+
+<div class="row text-center">
+    <div class="col-md-4"><div class="card p-3">Всего рассылок: <b>{{ total_mailings }}</b></div></div>
+    <div class="col-md-4"><div class="card p-3">Активные: <b>{{ active_mailings }}</b></div></div>
+    <div class="col-md-4"><div class="card p-3">Получатели: <b>{{ total_recipients }}</b></div></div>
+</div>
+
+{% endblock %}

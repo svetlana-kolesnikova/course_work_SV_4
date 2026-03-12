@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Рассылки</h2>
+<a href="{% url 'mailings:create' %}" class="btn btn-success mb-2">Добавить</a>
+
+{% if object_list %}
+<table class="table table-striped">
+    <tr>
+        <th>ID</th>
+        <th>Статус</th>
+        <th>Действия</th>
+    </tr>
+    {% for obj in object_list %}
+    <tr>
+        <td>{{ obj.id }}</td>
+        <td>{{ obj.status }}</td>
+        <td>
+            <a href="{% url 'mailings:send' obj.pk %}" class="btn btn-sm btn-info">▶</a>
+            <a href="{% url 'mailings:update' obj.pk %}" class="btn btn-sm btn-warning">✎</a>
+            <a href="{% url 'mailings:delete' obj.pk %}" class="btn btn-sm btn-danger">✖</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+    <p>Нет рассылок.</p>
+{% endif %}
+
+{% endblock %}
